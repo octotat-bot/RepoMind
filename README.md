@@ -2,7 +2,7 @@
 
 # RepoMind
 
-**Understand any codebase in minutes, not weeks.**
+**Explore a codebase through search, dependency graphs and answers with file and line citations.**
 
 Import a GitHub repository, and ask questions about it in plain English.
 Every answer cites the exact files and line ranges it came from.
@@ -12,6 +12,12 @@ machine. Generation and embeddings are pluggable, so the same code deploys to
 free hosting using a hosted endpoint.
 
 </div>
+
+[Open the hosted app](https://repomind-eight-mu.vercel.app) · [See a question answered with citations](#workspace--chat-with-citations)
+
+## How retrieval handles a crowded result set
+
+A large file can fill every slot in a vector search. One regression test gives six chunks from the same file higher scores than a chunk from a second file. With four results requested, the reranker admits the second file and then fills the remaining slots. Another test checks that an exact function-name match can outrank a higher vector score. [Retrieval test cases](backend/tests/test_retrieval_quality.py) · [Reranking implementation](backend/ai/reranker.py)
 
 ![RepoMind landing page](docs/screenshots/landing.png)
 
